@@ -12,4 +12,10 @@ const petSchema = new mongoose.Schema(
   { timestamps: true } // adds createdAt automatically
 );
 
+petSchema.set('toJSON', {
+  virtuals: true,
+  versionKey: false,
+  transform: (doc, ret) => { delete ret._id; },
+});
+
 module.exports = mongoose.model('Pet', petSchema);
